@@ -106,7 +106,7 @@ Received hops, URLs, attachments and recommended actions):
 | 10 | BODY-001 | Urgent or threatening language | 24 saat icinde, askiya alin |
 | 10 | BODY-005 | HTML contains hidden text | 'kargo takip bilgilendirme kampanya' |
 | 10 | HDR-002 | Return-Path domain differs from From | from=akbank-guvenlik[.]example[.]net return-path=mailer[.]example[.]org |
-| 10 | HDR-007 | Bulk or phishing kit mailer in headers | PHPMailer 6.9.1 (hxxps://github[.]com/PHPMailer/PHPMailer) |
+| 10 | HDR-007 | Bulk or phishing kit mailer in headers | PHPMailer 6.9.1 |
 | 8 | AUTH-002 | SPF soft fail | spf=softfail |
 | 8 | URL-008 | Credential themed words in URL path | giris, dogrula |
 | 5 | HDR-005 | Message-ID domain differs from From | message-id=mailer[.]example[.]org from=akbank-guvenlik[.]example[.]net |

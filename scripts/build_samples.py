@@ -94,7 +94,7 @@ To: ayse.demir@example.org
 Subject: {encoded("Hesabınız geçici olarak askıya alındı")}
 Date: Tue, 15 Dec 2026 03:14:40 +0300
 Message-ID: <a81f7c2e9d@mailer.example.org>
-X-Mailer: PHPMailer 6.9.1 (https://github.com/PHPMailer/PHPMailer)
+X-Mailer: PHPMailer 6.9.1
 MIME-Version: 1.0
 Content-Type: multipart/alternative; boundary="b1_secure"
 
