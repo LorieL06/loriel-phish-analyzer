@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: lint + test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Pytest
+        run: pytest
+
+      - name: Smoke test on the samples
+        run: |
+          phish-analyzer analyze samples
+          phish-analyzer analyze samples/credential_phish_lookalike.eml -f markdown -o triage.md \
+            --iocs-csv iocs.csv --stix bundle.stix.json
+          test -s triage.md && test -s iocs.csv && test -s bundle.stix.json
+          phish-analyzer analyze samples/benign_newsletter.eml --fail-on suspicious
