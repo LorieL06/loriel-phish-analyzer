@@ -8,6 +8,8 @@ def test_md_cell_escapes_and_truncates():
     assert md_cell("a|b\nc`d") == "a\\|b c'd"
     assert md_cell("x" * 300, 10) == "xxxxxxx..."
     assert md_cell("") == "-"
+    assert md_cell("A <a@b.example> & c") == "A &lt;a@b.example&gt; &amp; c"
+    assert md_cell("http://x/?a=1&b=<2>", code=True) == "http://x/?a=1&b=<2>"
 
 
 def test_markdown_report_sections(samples):

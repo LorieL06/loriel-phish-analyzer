@@ -23,10 +23,12 @@ RECOMMENDATIONS = {
 }
 
 
-def md_cell(value: object, limit: int = 160) -> str:
+def md_cell(value: object, limit: int = 160, code: bool = False) -> str:
     text = " ".join(str(value).split())
     if len(text) > limit:
         text = text[: limit - 3] + "..."
+    if not code:
+        text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return text.replace("|", "\\|").replace("`", "'") or "-"
 
 
@@ -91,7 +93,7 @@ def render_markdown(result: AnalysisResult) -> str:
     if result.urls:
         lines += ["| URL (defanged) | Source | Rules |", "| --- | --- | --- |"]
         lines += [
-            f"| `{md_cell(item.defanged, 120)}` | {item.source} | {rule_list(item.findings)} |"
+            f"| `{md_cell(item.defanged, 120, code=True)}` | {item.source} | {rule_list(item.findings)} |"
             for item in result.urls
         ]
     else:
@@ -109,7 +111,7 @@ def render_markdown(result: AnalysisResult) -> str:
     flagged = [ioc for ioc in result.iocs if ioc.flagged]
     lines += ["", "## IOCs to block", ""]
     if flagged:
-        lines += [f"- {ioc.kind}: `{md_cell(ioc.defanged, 200)}`" for ioc in flagged]
+        lines += [f"- {ioc.kind}: `{md_cell(ioc.defanged, 200, code=True)}`" for ioc in flagged]
     else:
         lines.append("None flagged.")
     lines += ["", "## Recommended actions", ""]
