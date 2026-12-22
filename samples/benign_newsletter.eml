@@ -1,0 +1,48 @@
+Return-Path: <bounce+weekly@mail.example.com>
+Received: from mx1.example.org (mx1.example.org [198.51.100.10])
+	by inbox.example.org (Postfix) with LMTP id 4F2A1C0;
+	Mon, 14 Dec 2026 08:00:07 +0300
+Received: from mail.example.com (mail.example.com [192.0.2.25])
+	by mx1.example.org (Postfix) with ESMTPS id 9C3B2D1
+	for <reader@example.org>; Mon, 14 Dec 2026 08:00:05 +0300
+Authentication-Results: mx1.example.org;
+	spf=pass smtp.mailfrom=bounce+weekly@mail.example.com;
+	dkim=pass header.d=example.com header.s=news;
+	dmarc=pass (p=quarantine) header.from=example.com
+From: Example Weekly <weekly@example.com>
+To: reader@example.org
+Subject: Example Weekly #42: five habits for cleaner Python
+Date: Mon, 14 Dec 2026 08:00:00 +0300
+Message-ID: <20261214080000.42.weekly@mail.example.com>
+List-Unsubscribe: <https://www.example.com/newsletter/leave?u=r42>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="weekly-42"
+
+--weekly-42
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Example Weekly #42
+
+This week: five habits for cleaner Python, a short note on type hints
+and a reader question about virtual environments.
+
+Read the full post: https://www.example.com/blog/cleaner-python
+
+See you next Monday.
+Leave the list any time: https://www.example.com/newsletter/leave?u=r42
+
+--weekly-42
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body style="font-family: sans-serif">
+<h1>Example Weekly #42</h1>
+<p>This week: five habits for cleaner Python, a short note on type hints
+and a reader question about virtual environments.</p>
+<p><a href="https://www.example.com/blog/cleaner-python">Read the full post</a></p>
+<p>See you next Monday.</p>
+<p style="font-size:12px"><a href="https://www.example.com/newsletter/leave?u=r42">Leave the list</a></p>
+</body></html>
+
+--weekly-42--

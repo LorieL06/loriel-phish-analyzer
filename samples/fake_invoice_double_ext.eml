@@ -1,0 +1,51 @@
+Return-Path: <muhasebe@example.com>
+Received: from mx1.example.org (mx1.example.org [198.51.100.10])
+	by inbox.example.org (Postfix) with LMTP id 1B7C440;
+	Wed, 16 Dec 2026 10:02:31 +0300
+Received: from smtp.example.com (smtp.example.com [192.0.2.80])
+	by mx1.example.org (Postfix) with ESMTPS id 66A1E09
+	for <finans@example.org>; Wed, 16 Dec 2026 10:02:28 +0300
+Authentication-Results: mx1.example.org;
+	spf=pass smtp.mailfrom=muhasebe@example.com;
+	dkim=none;
+	dmarc=none header.from=example.com
+From: Muhasebe <muhasebe@example.com>
+To: finans@example.org
+Subject: =?utf-8?q?Aral=C4=B1k_2026_faturan=C4=B1z_ektedir?=
+Date: Wed, 16 Dec 2026 10:02:20 +0300
+Message-ID: <inv-2026-1187@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="inv-mixed"
+
+--inv-mixed
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Merhaba,
+
+Aralık ayına ait faturanız ektedir. Ödeme gecikmesi durumunda
+hizmetiniz durdurulacaktır. Detaylar ikinci ekte yer almaktadır.
+
+İyi çalışmalar
+Muhasebe
+
+--inv-mixed
+Content-Type: application/pdf; name="Fatura_2026-1187.pdf.exe"
+Content-Disposition: attachment; filename="Fatura_2026-1187.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAEhBUk1MRVNTIERVTU1ZIFNBTVBMRSBGT1IgbG9yaWVsLXBoaXNoLWFuYWx5emVyIFRF
+U1RTLiBOT1QgQSBQUk9HUkFNLgo=
+
+--inv-mixed
+Content-Type: application/zip; name="Fatura_detay.zip"
+Content-Disposition: attachment; filename="Fatura_detay.zip"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAAAABIj13NB4hTRgAAAEYAAAAUAAAAZmF0dXJhX2RldGF5LnBkZi5zY3JIQVJNTEVT
+UyBEVU1NWSBTQU1QTEUgRk9SIGxvcmllbC1waGlzaC1hbmFseXplciBURVNUUy4gTk9UIEEgUFJP
+R1JBTS4KUEsBAhQDFAAAAAAAAEiPXc0HiFNGAAAARgAAABQAAAAAAAAAAAAAAIABAAAAAGZhdHVy
+YV9kZXRheS5wZGYuc2NyUEsFBgAAAAABAAEAQgAAAHgAAAAAAA==
+
+--inv-mixed--

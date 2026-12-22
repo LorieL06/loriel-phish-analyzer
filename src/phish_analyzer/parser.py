@@ -5,6 +5,7 @@ from email import policy
 from email.errors import MessageError
 from email.message import EmailMessage
 from email.parser import BytesParser
+from itertools import islice
 from pathlib import Path
 
 from .models import Attachment, ParsedEmail
@@ -71,7 +72,7 @@ def parse_email(raw: bytes, max_bytes: int = MAX_EMAIL_BYTES) -> ParsedEmail:
 
 def _collect_headers(message: EmailMessage) -> list[tuple[str, str]]:
     headers: list[tuple[str, str]] = []
-    for name, raw_value in message.raw_items()[:MAX_HEADERS]:
+    for name, raw_value in islice(message.raw_items(), MAX_HEADERS):
         try:
             value = str(message.policy.header_fetch_parse(name, raw_value))
         except SAFE_ERRORS:

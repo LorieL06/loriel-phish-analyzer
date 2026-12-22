@@ -11,6 +11,7 @@ ZERO_WIDTH = ("\u200b", "\u200c", "\u200d", "\u2060", "\ufeff")
 
 KEYWORDS = {
     "urgency": (
+        "BODY-001",
         10,
         "Urgent or threatening language",
         (
@@ -40,6 +41,7 @@ KEYWORDS = {
         ),
     ),
     "credential": (
+        "BODY-002",
         15,
         "Asks for credentials or account verification",
         (
@@ -66,6 +68,7 @@ KEYWORDS = {
         ),
     ),
     "payment": (
+        "BODY-003",
         10,
         "Payment, invoice or money transfer request",
         (
@@ -92,11 +95,17 @@ KEYWORDS = {
     ),
 }
 
+
+def _phrase_pattern(phrase: str) -> re.Pattern[str]:
+    tail = r"(?![a-z0-9])" if len(phrase) <= 4 else ""
+    return re.compile(rf"(?<![a-z0-9]){re.escape(phrase)}{tail}")
+
+
 _PATTERNS = {
-    category: [re.compile(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])") for phrase in phrases]
-    for category, (_, _, phrases) in KEYWORDS.items()
+    category: [_phrase_pattern(phrase) for phrase in phrases]
+    for category, (_, _, _, phrases) in KEYWORDS.items()
 }
-_PHRASES = {category: phrases for category, (_, _, phrases) in KEYWORDS.items()}
+_PHRASES = {category: phrases for category, (_, _, _, phrases) in KEYWORDS.items()}
 
 
 def match_keywords(text: str) -> dict[str, list[str]]:
@@ -119,28 +128,28 @@ def body_findings(text_body: str, html: HtmlScan | None) -> list[Finding]:
         combined = f"{text_body}\n{html.visible_text}"
     findings: list[Finding] = []
     for category, hits in match_keywords(combined).items():
-        points, summary, _ = KEYWORDS[category]
-        findings.append(Finding(f"BODY-{category.upper()}", "body", points, summary, ", ".join(hits[:5])))
+        rule, points, summary, _ = KEYWORDS[category]
+        findings.append(Finding(rule, "body", points, summary, ", ".join(hits[:5])))
     zero_width = sum(combined.count(char) for char in ZERO_WIDTH)
     if html:
         zero_width += sum(html.hidden_text.count(char) for char in ZERO_WIDTH)
     if zero_width >= 3:
         findings.append(
-            Finding("BODY-ZWSP", "body", 10, "Zero width characters inside the text", f"{zero_width} found")
+            Finding("BODY-004", "body", 10, "Zero width characters inside the text", f"{zero_width} found")
         )
     if html is None:
         return findings
     if html.hidden_text.strip():
         snippet = html.hidden_text.strip()[:80]
-        findings.append(Finding("BODY-HIDDEN", "body", 10, "HTML contains hidden text", repr(snippet)))
+        findings.append(Finding("BODY-005", "body", 10, "HTML contains hidden text", repr(snippet)))
     if html.scripts:
         findings.append(
-            Finding("BODY-SCRIPT", "body", 10, "HTML body contains script tags", f"{html.scripts} script")
+            Finding("BODY-006", "body", 10, "HTML body contains script tags", f"{html.scripts} script")
         )
     if html.iframes:
         findings.append(
-            Finding("BODY-IFRAME", "body", 10, "HTML body contains iframes", f"{html.iframes} iframe")
+            Finding("BODY-007", "body", 10, "HTML body contains iframes", f"{html.iframes} iframe")
         )
     if html.meta_refresh:
-        findings.append(Finding("BODY-REFRESH", "body", 10, "Meta refresh redirect", html.meta_refresh[:120]))
+        findings.append(Finding("BODY-008", "body", 10, "Meta refresh redirect", html.meta_refresh[:120]))
     return findings

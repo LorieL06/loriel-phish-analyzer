@@ -215,7 +215,7 @@ def analyze_url(info: UrlInfo, matcher: BrandMatcher) -> UrlInfo:
         )
     path = _path_and_query(info.url)
     words = [word for word in CREDENTIAL_PATH_WORDS if word in path]
-    if words:
+    if words and not matcher.official_brand(info.host):
         info.findings.append(
             Finding(
                 "URL-008", "url", 8, "Credential themed words in URL path", ", ".join(words[:4]), info.url

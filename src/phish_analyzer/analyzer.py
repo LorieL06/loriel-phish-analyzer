@@ -190,7 +190,8 @@ def build_iocs(result: AnalysisResult, matcher: BrandMatcher) -> list[Ioc]:
     for item in result.urls:
         if not item.host:
             continue
-        flagged = bool(item.findings) or is_flagged(item.url, item.host)
+        official = matcher.official_brand(item.host) is not None
+        flagged = not official and (bool(item.findings) or is_flagged(item.url, item.host))
         iocs.append(Ioc("url", item.url, f"link ({item.source})", flagged))
         ip = parse_ip(item.host)
         if ip:
