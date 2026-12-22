@@ -4,6 +4,7 @@ import pytest
 
 from phish_analyzer.domains import (
     defang_domain,
+    defang_text,
     defang_url,
     is_internal_ip,
     is_obfuscated_ip,
@@ -69,3 +70,8 @@ def test_defang():
     assert defang_url("ftp://a.example.com") == "fxp://a[.]example[.]com"
     assert defang_url("example.com") == "example[.]com"
     assert defang_domain("a@b.example") == "a[@]b[.]example"
+
+
+def test_defang_text():
+    assert defang_text("PHPMailer (https://a.example.com/x)") == "PHPMailer (hxxps://a[.]example[.]com/x)"
+    assert defang_text("no links here 1.2.3") == "no links here 1.2.3"

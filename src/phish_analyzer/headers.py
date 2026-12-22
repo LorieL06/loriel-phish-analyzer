@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 from .addresses import EMAIL_PATTERN, Address, parse_address
 from .brands import BrandMatcher
-from .domains import defang_domain, same_organization
+from .domains import defang_domain, defang_text, same_organization
 from .models import Finding, ParsedEmail
 
 SUSPICIOUS_MAILERS = (
@@ -162,7 +162,9 @@ def _misc_findings(summary: HeaderSummary, email: ParsedEmail) -> list[Finding]:
     matched = next((name for name in SUSPICIOUS_MAILERS if name in mailer), "")
     if matched:
         findings.append(
-            Finding("HDR-007", "header", 10, "Bulk or phishing kit mailer in headers", summary.mailer)
+            Finding(
+                "HDR-007", "header", 10, "Bulk or phishing kit mailer in headers", defang_text(summary.mailer)
+            )
         )
     if len(email.header_all("From")) > 1:
         findings.append(Finding("HDR-010", "header", 15, "Multiple From headers"))

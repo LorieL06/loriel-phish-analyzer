@@ -172,3 +172,10 @@ def defang_url(url: str) -> str:
         if position != -1:
             cut = min(cut, position)
     return f"{scheme}://{defang_domain(rest[:cut])}{rest[cut:]}"
+
+
+_URL_IN_TEXT = re.compile(r"(?:https?|ftp)://[^\s)>\]]+", re.IGNORECASE)
+
+
+def defang_text(text: str) -> str:
+    return _URL_IN_TEXT.sub(lambda match: defang_url(match.group(0)), text)
