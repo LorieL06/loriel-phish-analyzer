@@ -164,29 +164,21 @@ def build_iocs(result: AnalysisResult, matcher: BrandMatcher) -> list[Ioc]:
             return True
         return phishing and not (host and matcher.official_brand(host))
 
+    spoofed_from = result.auth.dmarc == "fail"
     for label, address in (
         ("From", result.headers.sender),
         ("Reply-To", result.headers.reply_to),
         ("Return-Path", result.headers.return_path),
     ):
+        if not address.address and not address.domain:
+            continue
+        flagged = is_flagged(address.domain, address.domain)
+        if label == "From" and spoofed_from and address.domain.lower() not in indicators:
+            flagged = False
         if address.address:
-            iocs.append(
-                Ioc(
-                    "email-addr",
-                    address.address,
-                    f"{label} address",
-                    is_flagged(address.domain, address.domain),
-                )
-            )
+            iocs.append(Ioc("email-addr", address.address, f"{label} address", flagged))
         if address.domain:
-            iocs.append(
-                Ioc(
-                    "domain-name",
-                    address.domain,
-                    f"{label} domain",
-                    is_flagged(address.domain, address.domain),
-                )
-            )
+            iocs.append(Ioc("domain-name", address.domain, f"{label} domain", flagged))
     for item in result.urls:
         if not item.host:
             continue

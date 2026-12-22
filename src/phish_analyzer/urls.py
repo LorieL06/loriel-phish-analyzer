@@ -45,7 +45,9 @@ CREDENTIAL_PATH_WORDS = (
     "onay",
 )
 
-_TEXT_URL = re.compile(r"(?:\b(?:https?|hxxps?|ftp)://|\bwww\.)[^\s<>\"'`{}|\\^\[\]]+", re.IGNORECASE)
+_TEXT_URL = re.compile(
+    r"(?:\b(?:https?|hxxps?|ftp)://|\bwww\.)(?:\[\.\]|\[:\]|[^\s<>\"'`{}|\\^\[\]])+", re.IGNORECASE
+)
 _HOST_IN_TEXT = re.compile(r"(?:[a-z]+://)?((?:[\w-]+\.)+[a-z]{2,})(?:[/:?#]|$)", re.IGNORECASE)
 _TRAILING = ".,;:!?)]'\">"
 _SCRIPTS = ("LATIN", "CYRILLIC", "GREEK", "ARMENIAN")
