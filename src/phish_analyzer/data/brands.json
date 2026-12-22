@@ -1,0 +1,25 @@
+{
+  "brands": [
+    {"name": "Garanti BBVA", "domains": ["garantibbva.com.tr", "garanti.com.tr"], "keywords": ["garanti", "garantibbva"]},
+    {"name": "Akbank", "domains": ["akbank.com", "akbank.com.tr"], "keywords": ["akbank"]},
+    {"name": "Is Bankasi", "domains": ["isbank.com.tr"], "keywords": ["isbank", "isbankasi"]},
+    {"name": "Yapi Kredi", "domains": ["yapikredi.com.tr"], "keywords": ["yapikredi"]},
+    {"name": "Ziraat Bankasi", "domains": ["ziraatbank.com.tr"], "keywords": ["ziraat", "ziraatbank"]},
+    {"name": "Halkbank", "domains": ["halkbank.com.tr"], "keywords": ["halkbank"]},
+    {"name": "VakifBank", "domains": ["vakifbank.com.tr"], "keywords": ["vakifbank"]},
+    {"name": "e-Devlet", "domains": ["turkiye.gov.tr"], "keywords": ["e-devlet", "edevlet", "turkiyegovtr"]},
+    {"name": "PTT", "domains": ["ptt.gov.tr"], "keywords": ["pttkargo"]},
+    {"name": "Trendyol", "domains": ["trendyol.com"], "keywords": ["trendyol"]},
+    {"name": "Hepsiburada", "domains": ["hepsiburada.com"], "keywords": ["hepsiburada"]},
+    {"name": "Turkcell", "domains": ["turkcell.com.tr"], "keywords": ["turkcell"]},
+    {"name": "PayPal", "domains": ["paypal.com"], "keywords": ["paypal"]},
+    {"name": "Microsoft", "domains": ["microsoft.com", "office.com", "live.com", "outlook.com", "microsoftonline.com"], "keywords": ["microsoft", "office365", "outlook"]},
+    {"name": "Apple", "domains": ["apple.com", "icloud.com"], "keywords": ["apple", "icloud"]},
+    {"name": "Google", "domains": ["google.com", "gmail.com"], "keywords": ["google", "gmail"]},
+    {"name": "Amazon", "domains": ["amazon.com", "amazon.com.tr"], "keywords": ["amazon"]},
+    {"name": "Netflix", "domains": ["netflix.com"], "keywords": ["netflix"]},
+    {"name": "DHL", "domains": ["dhl.com"], "keywords": ["dhl"]},
+    {"name": "DocuSign", "domains": ["docusign.com", "docusign.net"], "keywords": ["docusign"]},
+    {"name": "LinkedIn", "domains": ["linkedin.com"], "keywords": ["linkedin"]}
+  ]
+}
