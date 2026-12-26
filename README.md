@@ -1,7 +1,3 @@
-<div align="center">
-  <h1> 𝓖𝓪𝔃𝓲 𝓜. 𝓚𝓮𝓶𝓪𝓵 </h1>
-</div>
-
 # loriel-phish-analyzer
 
 [![CI](https://github.com/LorieL06/loriel-phish-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/LorieL06/loriel-phish-analyzer/actions/workflows/ci.yml)
